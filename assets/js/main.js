@@ -68,25 +68,25 @@
     const stackOutput = $("[data-stack-output]", selectForm);
 
     const specs = {
-      "IBC-6S": { note: "6 层标载型，适合轻质液体（≤1.05 g/cm³），额定载重 800 kg。", bct: "≥17.2t" },
-      "IBC-6P": { note: "6 层旗舰型，适合果汁浓缩液等轻质液体（≤1.1 g/cm³），额定载重 1,000 kg。", bct: "≥20.2t" },
-      "IBC-7S": { note: "7 层中重载型，适合高黏度介质（≤1.2 g/cm³），额定载重 1,200 kg。", bct: "≥23.5t" },
-      "IBC-8MAX": { note: "8 层极限型，适合糖浆等高比重液体（≤1.4 g/cm³），额定载重 1,400 kg。", bct: "≥26.5t" },
+      "IBC-6S": { note: "6 层标载型（保留规格），适合轻质液体（≤1.05 g/cm³），额定载重 800 kg。", bct: "≥17.2t" },
+      "IBC-6P": { note: "6 层旗舰型（保留规格），适合果汁浓缩液等轻质液体（≤1.1 g/cm³），额定载重 1,000 kg。", bct: "≥20.2t" },
+      "IBC-7S": { note: "7 层中重载型（对应主推液体 7P 平台，≤1.2 g/cm³），额定载重 1,200 kg。", bct: "≥23.5t" },
+      "IBC-8P（原 8MAX）": { note: "8 层主力特重型（原 IBC-8MAX 升级编号），适合糖浆等高比重液体（≤1.4 g/cm³），额定载重 1,400 kg。", bct: "≥26.5t" },
     };
 
     const update = () => {
       const density = Number(densityInput.value) || 1;
       const volume = Number(volumeInput.value) || 1000;
       const stack = Number(stackInput.value) || 1;
-      let model = "IBC-8MAX";
+      let model = "IBC-8P（原 8MAX）";
       if (density <= 1.05) model = "IBC-6S";
       else if (density <= 1.1) model = "IBC-6P";
       else if (density <= 1.2) model = "IBC-7S";
       const spec = specs[model];
       const gross = Math.round(volume * density + 60);
       const notes = [spec.note];
-      if (volume <= 750) notes.push("750L 固体/粉料散货亦可参考 MF-750-5S-S220 规格书。");
-      if (stack >= 3) notes.push("液体动态运输推荐 1+1；3–4 层重载堆码请选用摩垒9/摩垒10。");
+      if (volume <= 750) notes.push("750L 固体/粉料散货亦可参考固体 5P/6P 或 MF-750-5S-S220 规格书。");
+      if (stack >= 3) notes.push("液体动态运输推荐 1+1；3–4 层重载堆码请选用摩垒 9P / 10P（原 9/10 层）。");
       if (exportInput && exportInput.checked) notes.push("20FT 柜整柜可装 20 箱。");
       modelEl.textContent = model;
       modelNoteEl.textContent = notes.join(" ");
