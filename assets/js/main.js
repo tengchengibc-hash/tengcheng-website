@@ -59,6 +59,7 @@
     const densityInput = $("[data-field='density']", selectForm);
     const volumeInput = $("[data-field='volume']", selectForm);
     const stackInput = $("[data-field='stack']", selectForm);
+    const exportInput = $("[data-field='export']", selectForm);
     const modelEl = $("[data-result-model]", selectForm);
     const modelNoteEl = $("[data-result-note]", selectForm);
     const weightEl = $("[data-result-weight]", selectForm);
@@ -67,97 +68,80 @@
     const stackOutput = $("[data-stack-output]", selectForm);
 
     const specs = {
-      "IBC-7P": { note: "标准型，7 层 36mm 壁厚，适合比重 ≤1.0 g/cm³ 的液体。", bct: "详询" },
-      "IBC-8P": { note: "重载型，8 层 41mm 壁厚，适合比重 1.0~1.2 g/cm³ 的液体。", bct: "详询" },
-      "IBC-9P": { note: "特重型，9 层 46mm 壁厚，适合比重 1.2~1.4 g/cm³ 的液体。", bct: "详询" },
+      "IBC-6S": { note: "6 层标载型，适合轻质液体（≤1.05 g/cm³），额定载重 800 kg。", bct: "≥17.2t" },
+      "IBC-6P": { note: "6 层旗舰型，适合果汁浓缩液等轻质液体（≤1.1 g/cm³），额定载重 1,000 kg。", bct: "≥20.2t" },
+      "IBC-7S": { note: "7 层中重载型，适合高黏度介质（≤1.2 g/cm³），额定载重 1,200 kg。", bct: "≥23.5t" },
+      "IBC-8MAX": { note: "8 层极限型，适合糖浆等高比重液体（≤1.4 g/cm³），额定载重 1,400 kg。", bct: "≥26.5t" },
     };
 
     const update = () => {
       const density = Number(densityInput.value) || 1;
       const volume = Number(volumeInput.value) || 1000;
       const stack = Number(stackInput.value) || 1;
-      // 按推荐液体比重区间选型
-      let model = "IBC-9P";
-      if (density <= 1.0) model = "IBC-7P";
-      else if (density <= 1.2) model = "IBC-8P";
-      const overDensity = density > 1.4;
+      let model = "IBC-8MAX";
+      if (density <= 1.05) model = "IBC-6S";
+      else if (density <= 1.1) model = "IBC-6P";
+      else if (density <= 1.2) model = "IBC-7S";
       const spec = specs[model];
-      // 估算毛重：体积 × 比重 + 箱体估算自重，仅供初步沟通，最终以选型计算书为准
       const gross = Math.round(volume * density + 60);
-      modelEl.textContent = overDensity ? "超出选型范围" : model;
-      modelNoteEl.textContent = overDensity
-        ? "比重超过 1.4 g/cm³，请直接联系工程团队核定。"
-        : spec.note;
-      weightEl.textContent = `${gross.toLocaleString()} kg（估算）`;
+      const notes = [spec.note];
+      if (volume <= 750) notes.push("750L 固体/粉料散货亦可参考 MF-750-5S-S220 规格书。");
+      if (stack >= 3) notes.push("液体动态运输推荐 1+1；3–4 层重载堆码请选用摩垒9/摩垒10。");
+      if (exportInput && exportInput.checked) notes.push("20FT 柜整柜可装 20 箱。");
+      modelEl.textContent = model;
+      modelNoteEl.textContent = notes.join(" ");
+      weightEl.textContent = `${gross.toLocaleString()} kg`;
       loadEl.textContent = spec.bct;
-      stackEl.textContent = "详询";
+      stackEl.textContent = stack >= 3 ? "需用 9/10 层" : "1+1";
       if (stackOutput) stackOutput.textContent = `${stack} 层`;
     };
 
-    [densityInput, volumeInput, stackInput].forEach((input) => {
+    [densityInput, volumeInput, stackInput, exportInput].forEach((input) => {
       if (input) input.addEventListener("input", update);
     });
     update();
   }
 
-  /*
-   * 资料中心
-   * 说明：
-   *  1) size 字段统一存「字节数」，由 humanSize() 换算成 KB/MB；
-   *  2) 链接前缀按页面所在目录动态计算，中文站用 "assets/…"，英文站（en/）用 "../assets/…"；
-   *  3) 界面文案按 <html lang> 自动切换中英文；
-   *  4) 计数、搜索框、筛选容器均可缺省，缺失时对应功能静默跳过，不抛异常。
-   */
   const resourcePage = $("[data-resource-page]");
   if (resourcePage && window.RESOURCES) {
-    const ALL_CATEGORY = "__ALL__";
-    const isEn = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
-    const T = isEn
-      ? { all: "All", items: "items", open: "Open", empty: "No matching resources. Try another keyword or category.",
-          video: "Video", pdf: "PDF", image: "Image", doc: "Document", web: "Web", file: "File",
-          meta: (r) => [r.note || "", r.category || ""].filter(Boolean).join(" · ") }
-      : { all: "全部", items: "项资料", open: "打开", empty: "没有匹配的资料，请调整关键词或分类。",
-          video: "视频", pdf: "PDF", image: "图片", doc: "文档", web: "网页", file: "文件",
-          meta: (r) => r.note || "" };
-
+    const isEn = (document.documentElement.lang || "").toLowerCase().startsWith("en");
     const list = $("[data-resource-list]", resourcePage);
     const countEl = $("[data-resource-count]", resourcePage);
     const searchInput = $("[data-resource-search]", resourcePage);
     const filterWrap = $("[data-resource-filters]", resourcePage);
-    let activeCategory = ALL_CATEGORY;
+    const base = resourcePage.dataset.resourceBase || (window.location.pathname.includes("/en/") ? ".." : ".");
+    let activeCategory = "全部";
 
-    // 站点根相对前缀：中文页（html 在站点根）为 ""，英文页（html 在 en/）为 "../"
-    const depth = document.querySelectorAll('script[src$="main.js"]')[0];
-    let relPrefix = "";
-    if (depth && depth.getAttribute("src")) {
-      relPrefix = depth.getAttribute("src").replace(/assets\/js\/main\.js$/, "");
-    }
-
-    const typeOf = (resource) => {
-      const ext = resource.path.split(".").pop().toLowerCase();
-      if (["mp4", "webm", "mov", "avi"].includes(ext)) return T.video;
-      if (["pdf"].includes(ext)) return T.pdf;
-      if (["png", "jpg", "jpeg", "gif", "webp"].includes(ext)) return T.image;
-      if (["doc", "docx", "xls", "xlsx", "ppt", "pptx"].includes(ext)) return T.doc;
-      if (["html", "htm"].includes(ext)) return T.web;
-      return T.file;
+    const categoryLabelsEn = {
+      "全部": "All",
+      "产品手册": "Catalogs",
+      "产品规格书": "Spec Sheets",
+      "测试报告": "Test Reports",
+      "产品白皮书": "Whitepaper",
+      "视频资料": "Videos",
+      "知识产权": "Patents",
     };
 
-    // 输入为字节数；留空返回空串
-    const humanSize = (bytes) => {
-      if (!bytes) return "";
-      const units = ["B", "KB", "MB", "GB"];
-      let index = 0;
-      let value = Number(bytes);
-      while (value >= 1024 && index < units.length - 1) {
-        value /= 1024;
-        index += 1;
-      }
-      return `${value.toFixed(value >= 100 || index === 0 ? 0 : 1)} ${units[index]}`;
+    const typeInfo = (resource) => {
+      const ext = resource.path.split(".").pop().toLowerCase();
+      if (["mp4", "webm", "mov", "avi"].includes(ext)) return { label: isEn ? "Video" : "视频", cls: "video" };
+      if (ext === "pdf") return { label: "PDF", cls: "pdf" };
+      if (["png", "jpg", "jpeg", "gif", "webp"].includes(ext)) return { label: isEn ? "Image" : "图片", cls: "image" };
+      if (["doc", "docx", "xls", "xlsx", "ppt", "pptx"].includes(ext)) return { label: isEn ? "Doc" : "文档", cls: "file" };
+      if (["sldprt", "sldasm", "stp", "step", "dwg", "dxf"].includes(ext)) return { label: "CAD", cls: "file" };
+      if (["html", "htm"].includes(ext)) return { label: isEn ? "Web" : "网页", cls: "file" };
+      return { label: isEn ? "File" : "文件", cls: "file" };
+    };
+
+    const humanSize = (kb) => {
+      if (!kb) return "";
+      if (kb >= 1024) return `${(kb / 1024).toFixed(1)} MB`;
+      return `${Math.round(kb)} KB`;
     };
 
     const resourceHref = (path) => {
-      return `${relPrefix}${path.split("/").map((part) => encodeURIComponent(part)).join("/")}`;
+      const encoded = path.split("/").map((part) => encodeURIComponent(part)).join("/");
+      return base === "." ? encoded : `${base.replace(/\/+$/, "")}/${encoded}`;
     };
 
     const categories = [...new Set(window.RESOURCES.map((item) => item.category))].sort();
@@ -166,8 +150,11 @@
       activeCategory = categoryParam;
     }
     const chips = [
-      { label: T.all, value: ALL_CATEGORY },
-      ...categories.map((category) => ({ label: category, value: category })),
+      { label: isEn ? "All" : "全部", value: "全部" },
+      ...categories.map((category) => ({
+        label: isEn ? (categoryLabelsEn[category] || category) : category,
+        value: category,
+      })),
     ];
 
     if (filterWrap) {
@@ -189,46 +176,51 @@
       });
     }
 
-    function render() {
-      if (!list) return;
+    const render = () => {
       const query = searchInput ? (searchInput.value || "").trim().toLowerCase() : "";
       const rows = window.RESOURCES.filter((resource) => {
-        const categoryMatch = activeCategory === ALL_CATEGORY || resource.category === activeCategory;
-        const haystack = `${resource.name} ${resource.note || ""} ${resource.path}`.toLowerCase();
+        const categoryMatch = activeCategory === "全部" || resource.category === activeCategory;
+        const haystack = `${resource.name} ${resource.note || ""} ${resource.source || ""} ${resource.path}`.toLowerCase();
         return categoryMatch && (!query || haystack.includes(query));
       });
       if (countEl) {
-        countEl.textContent = isEn ? `${rows.length} ${T.items}` : `共 ${rows.length} ${T.items}`;
+        countEl.textContent = isEn ? `${rows.length} resources available` : `共 ${rows.length} 项资料`;
       }
+      if (!list) return;
       list.innerHTML = "";
 
       if (!rows.length) {
         const empty = document.createElement("div");
         empty.className = "resource-empty";
-        empty.textContent = T.empty;
+        empty.textContent = isEn
+          ? "No matching resources found. Try another keyword or category."
+          : "没有匹配的资料，请调整关键词或分类。";
         list.appendChild(empty);
         return;
       }
 
       rows.forEach((resource) => {
-        const type = resource.type || typeOf(resource);
+        const t = typeInfo(resource);
+        const catDisplay = isEn
+          ? (categoryLabelsEn[resource.category] || resource.category || "Other")
+          : (resource.category || "其他");
         const row = document.createElement("div");
         row.className = "resource-row";
         row.innerHTML = `
           <div>
             <a href="${resourceHref(resource.path)}" target="_blank" rel="noopener">${resource.name}</a>
-            <div class="resource-meta">${T.meta(resource)}</div>
+            <div class="resource-meta">${resource.note || ""}${resource.source ? ` · ${resource.source}` : ""}</div>
           </div>
-          <div class="resource-meta">${resource.category || (isEn ? "Other" : "其他")}</div>
-          <div><span class="resource-type resource-type--${type === T.video ? "video" : type === T.pdf ? "pdf" : type === T.image ? "image" : "file"}">${type}</span></div>
+          <div class="resource-meta">${catDisplay}</div>
+          <div><span class="resource-type resource-type--${t.cls}">${t.label}</span></div>
           <div class="resource-row-actions">
             <span class="resource-meta">${humanSize(resource.size)}</span>
-            <a href="${resourceHref(resource.path)}" target="_blank" rel="noopener">${T.open}</a>
+            <a href="${resourceHref(resource.path)}" target="_blank" rel="noopener">${isEn ? "Open" : "打开"}</a>
           </div>
         `;
         list.appendChild(row);
       });
-    }
+    };
 
     if (searchInput) searchInput.addEventListener("input", render);
     render();
@@ -237,21 +229,36 @@
   const contactForm = $("[data-contact-form]");
   const contactStatus = $("[data-contact-status]");
   if (contactForm && contactStatus) {
-    const isEnContact = (document.documentElement.lang || "").toLowerCase().indexOf("en") === 0;
+    const isEn = (document.documentElement.lang || "").toLowerCase().startsWith("en");
     contactForm.addEventListener("submit", (event) => {
       event.preventDefault();
-      const na = isEnContact ? "N/A" : "未填写";
-      const company = $("#contact-company", contactForm).value.trim() || na;
-      const email = $("#contact-email", contactForm).value.trim() || na;
-      const product = $("#contact-product", contactForm).value;
-      const message = $("#contact-message", contactForm).value.trim() || na;
-      const subject = encodeURIComponent(`MoFort 摩垒产品咨询 - ${company}`);
-      const body = isEnContact
-        ? encodeURIComponent(`Name / Company: ${company}\nEmail: ${email}\nProduct: ${product}\nMessage: ${message}`)
-        : encodeURIComponent(`公司/姓名：${company}\n联系邮箱：${email}\n关注产品：${product}\n需求：${message}`);
-      contactStatus.textContent = isEnContact
-        ? "Mail client opened; send the message to complete the inquiry."
-        : "已打开邮件客户端，请发送以完成提交。";
+      const companyInput = $("#contact-company, #en-name", contactForm);
+      const emailInput = $("#contact-email, #en-email", contactForm);
+      const productInput = $("#contact-product, #en-product", contactForm);
+      const messageInput = $("#contact-message, #en-message", contactForm);
+      const company = (companyInput ? companyInput.value.trim() : "") || (isEn ? "Not provided" : "未填写");
+      const email = emailInput ? emailInput.value.trim() : "";
+      const product = (productInput ? productInput.value.trim() : "") || (isEn ? "General Inquiry" : "全部产品");
+      const message = (messageInput ? messageInput.value.trim() : "") || (isEn ? "Not provided" : "未填写");
+
+      if (!email && (!messageInput || !messageInput.value.trim())) {
+        contactStatus.textContent = isEn
+          ? "Please enter your work email or inquiry details before submitting."
+          : "请至少填写联系邮箱或需求描述后再提交。";
+        return;
+      }
+
+      const subject = encodeURIComponent(
+        isEn ? `Mofort Paper IBC Inquiry - ${company}` : `Mofort 摩垒产品咨询 - ${company}`
+      );
+      const body = encodeURIComponent(
+        isEn
+          ? `Name / Company: ${company}\nWork Email: ${email || "Not provided"}\nProduct Interest: ${product}\nMessage:\n${message}`
+          : `公司/姓名：${company}\n联系邮箱：${email || "未填写"}\n关注产品：${product}\n需求：${message}`
+      );
+      contactStatus.textContent = isEn
+        ? "Opening your email client. Please send the pre-filled message to tengchengibc@gmail.com."
+        : "已打开邮件客户端，请发送以完成提交（收件邮箱：tengchengibc@gmail.com）。";
       window.location.href = `mailto:tengchengibc@gmail.com?subject=${subject}&body=${body}`;
     });
   }

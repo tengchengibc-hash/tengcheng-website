@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>资料中心 - MoFort 摩垒 | 产品资料与测试报告</title>
-  <meta name="description" content="MoFort 摩垒资料中心：产品手册、标准产品规格书、ISTA 3E 运输测试报告、专利文本与产品实拍视频。">
+  <title>资料中心 - Mofort 摩垒 | 产品手册、规格书与测试报告</title>
+  <meta name="description" content="Mofort 摩垒官方资料中心：1000L Paper IBC 与 1410×1060 重型纸箱产品手册、标准产品规格书、ISTA 3E-2026 中英文检测报告、CN 223764942 U 专利文件及实拍视频。">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<script>if (sessionStorage.getItem("molei_auth_ok") !== "1") { location.replace("login.html"); }</script>
+
   <header class="site-header">
     <div class="container">
-      <a class="brand" href="index.html" aria-label="MoFort 摩垒首页">
-        <img class="brand-logo" src="assets/images/logo-mofort.svg" alt="MoFort 摩垒 Logo">
+      <a class="brand" href="index.html" aria-label="Mofort 摩垒首页">
+        <img class="brand-logo" src="assets/images/logo-mofort.svg" alt="MoFort 摩垒注册商标">
         <span>
-          <span class="brand-name">MoFort 摩垒</span>
+          <span class="brand-name">Mofort 摩垒</span>
           <span class="brand-sub">重载连续缠绕纸包装</span>
         </span>
       </a>
@@ -22,7 +24,7 @@
         <a href="products.html">产品中心</a>
         <a href="cases.html">应用案例</a>
         <a href="technology.html">核心技术</a>
-        <a href="resources.html" aria-current="page">资料中心</a>
+        <a href="resources.html" aria-current="page">资料中心 🔒</a>
         <a href="#contact">联系我们</a>
       </nav>
       <a class="btn btn--primary nav-cta" href="index.html#selector">选型工具</a>
@@ -34,19 +36,19 @@
     <nav class="mobile-nav" data-mobile-nav aria-label="移动导航">
       <a href="index.html">首页</a>
       <a href="products.html">产品中心</a>
-        <a href="cases.html">应用案例</a>
+      <a href="cases.html">应用案例</a>
       <a href="technology.html">核心技术</a>
-      <a href="resources.html">资料中心</a>
+      <a href="resources.html" aria-current="page">资料中心 🔒</a>
       <a href="#contact">联系我们</a>
       <a class="btn btn--primary" href="index.html#selector">选型工具</a>
     </nav>
   </header>
 
-  <main data-resource-page>
+  <main data-resource-page data-resource-base=".">
     <section class="hero hero--resources">
       <div class="hero-inner">
         <h1>资料中心</h1>
-        <p>青岛腾珹包装公开资料入口：产品手册、标准产品规格书、ISTA 3E 运输测试报告、专利文本与实拍视频。体系认证与检测报告类文件按需提供，请通过下方表单索取。</p>
+        <p>青岛腾珹包装自有资料统一入口：产品手册、标准产品规格书、测试报告、产品白皮书与实拍视频。</p>
         <div class="hero-actions">
           <a class="btn btn--primary" href="#library">浏览全部资料</a>
           <a class="btn btn--ghost-light" href="#videos">先看视频</a>
@@ -57,49 +59,109 @@
     <section class="section" id="library">
       <div class="container">
         <span class="eyebrow">Resource Library</span>
-        <h2 class="section-title">产品资料索引</h2>
-        <p class="section-lead">按类别和关键词检索。PDF、视频与图纸保留原始路径；标注推算的指标以正式检测报告和规格书为准。</p>
+        <h2 class="section-title">项目资料索引</h2>
+        <p class="section-lead">按类别和关键词检索。所有产品手册、规格书、ISTA 3E 报告、专利与实拍视频均保留原始路径。</p>
 
         <div class="resource-toolbar">
-          <input class="resource-search" type="search" placeholder="搜索手册、规格书、测试报告、专利、视频..." data-resource-search aria-label="搜索资料">
+          <input class="resource-search" type="search" placeholder="搜索产品册、规格书、ISTA 3E 报告、专利、视频..." data-resource-search aria-label="搜索资料">
           <div class="filter-group" data-resource-filters role="group" aria-label="资料分类"></div>
         </div>
         <div class="resource-count" data-resource-count></div>
         <div class="resource-list" data-resource-list></div>
-
-        <div class="source-card" style="margin-top:24px">
-          <h3>认证与检测资料（按需索取）</h3>
-          <p>PE 内袋、EVOH 高阻隔内衬由配套专业液袋厂家供货，袋体材料合规与食品接触资料以配套厂家提供的口径为准；箱体端公司体系认证以实际取得的证书为准，不将内衬材料认证等同于公司整体认证。如需特定检测项目或认证文件，请通过下方表单提交用途，我们核实后以邮件发送。</p>
-        </div>
       </div>
     </section>
 
     <section class="section section--paper" id="videos">
       <div class="container">
         <span class="eyebrow">Video Highlights</span>
-        <h2 class="section-title">重点操作与测试视频</h2>
-        <p class="section-lead">以下为 MoFort 产品实拍素材：铺装演示、装车运输卸车实测与 4 层码垛测试。</p>
+        <h2 class="section-title">重点操作与对比视频</h2>
+        <p class="section-lead">以下视频均为摩垒产品实拍与工程对比素材：三结构工程对比动画、铺装演示、装车运输卸车实测与 4 层码垛测试。</p>
         <div class="video-grid reveal">
+          <div class="video-card">
+            <video controls preload="metadata" playsinline poster="assets/images/structure-comparison-cn-poster.jpg" src="assets/videos/structure-comparison-cn-web.mp4"></video>
+            <div class="video-card-body">
+              <h3>三结构工程对比动画</h3>
+              <p>一体成型无缝结构 vs 二次压型外凹 vs 多片拼装粘合（网页轻量版）</p>
+            </div>
+          </div>
           <div class="video-card">
             <video controls preload="metadata" src="assets/videos/铺装演示.mp4"></video>
             <div class="video-card-body">
-              <h3>MoFort 纸吨箱铺装演示</h3>
-              <p>产品铺装 / 组装实拍</p>
+              <h3>摩垒纸吨箱铺装演示</h3>
+              <p>自家产品铺装/组装实拍</p>
             </div>
           </div>
           <div class="video-card">
             <video controls preload="metadata" src="assets/videos/装车-运输-卸车实测.mp4"></video>
             <div class="video-card-body">
               <h3>装车-运输-卸车实测</h3>
-              <p>装车、运输、卸车全流程实测</p>
+              <p>2025.10.30 实验：装车、运输、卸车全流程实测</p>
             </div>
           </div>
           <div class="video-card">
             <video controls preload="metadata" src="assets/videos/4层码垛测试.mp4"></video>
             <div class="video-card-body">
               <h3>4 层码垛测试</h3>
-              <p>产品静态 / 动态堆码实测</p>
+              <p>自家产品静态/动态堆码实测</p>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="references">
+      <div class="container">
+        <span class="eyebrow">Reference Sites</span>
+        <h2 class="section-title">SpaceKraft 与同行参考网站</h2>
+        <p class="section-lead">保留调研时使用的原始站点，便于持续跟踪产品、案例、经销商和技术文档更新。</p>
+        <div class="source-grid reveal">
+          <div class="source-card">
+            <h3>SpaceKraft 官网</h3>
+            <p>国际纸业旗下 Paper IBC 与 ReadyFill 官方产品页。</p>
+            <a href="http://www.gospacekraft.com/" target="_blank" rel="noopener">
+              访问
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>
+            </a>
+          </div>
+          <div class="source-card">
+            <h3>International Paper</h3>
+            <p>SpaceKraft 液体散装与 ReadyFill 技术页面。</p>
+            <a href="https://www.internationalpaper.com/packaging/bulk/spacekraft" target="_blank" rel="noopener">
+              访问
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>
+            </a>
+          </div>
+          <div class="source-card">
+            <h3>ReadyFill</h3>
+            <p>预组装 Paper IBC 方案，适用于高吞吐灌装。</p>
+            <a href="http://www.readyfill.com/" target="_blank" rel="noopener">
+              访问
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>
+            </a>
+          </div>
+          <div class="source-card">
+            <h3>SpaceKraft New Zealand</h3>
+            <p>案例与 multi-trip 应用参考。</p>
+            <a href="http://www.spacekraft.co.nz/case.php" target="_blank" rel="noopener">
+              访问
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>
+            </a>
+          </div>
+          <div class="source-card">
+            <h3>Paper Systems</h3>
+            <p>液体散装运输 IBC 参考。</p>
+            <a href="https://paper-systems.com/" target="_blank" rel="noopener">
+              访问
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>
+            </a>
+          </div>
+          <div class="source-card">
+            <h3>Tri-Wall Indonesia</h3>
+            <p>重型瓦楞与 Paper IBC 同行参考。</p>
+            <a href="https://tri-wallindonesia.co.id/paper-ibc/" target="_blank" rel="noopener">
+              访问
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></svg>
+            </a>
           </div>
         </div>
       </div>
@@ -111,7 +173,7 @@
           <div>
             <span class="eyebrow">Contact</span>
             <h2>需要未公开的技术细节？</h2>
-            <p>若需要特定箱体图纸、选型计算书或认证检测资料，可联系工程团队索取。</p>
+            <p>资料中心保留项目原始文件。若需要特定箱体图纸、SolidWorks 模型、集装箱排柜 CAD 或客户报价口径，可联系工程团队索取。</p>
             <ul class="contact-list">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 6l8 6 8-6"/></svg>
@@ -119,11 +181,7 @@
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11zM10 10a2 2 0 1 1 4 0 2 2 0 0 1-4 0"/></svg>
-                <span>联系人：周海鲁（Mr. Hailu Zhou） · 15269738384</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h8M8 14h5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
-                <span>WhatsApp：15153203256</span>
+                <span>联系人：王总 · <a href="tel:+8615866807268" style="color:inherit;text-decoration:none">+86 158 6680 7268</a> / <a href="tel:+8615963287268" style="color:inherit;text-decoration:none">+86 159 6328 7268</a> · <a href="https://wa.me/8615866807268" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a></span>
               </li>
             </ul>
           </div>
@@ -134,17 +192,16 @@
             </div>
             <div class="field">
               <label for="contact-email">联系邮箱</label>
-              <input id="contact-email" type="email" placeholder="请输入联系邮箱">
+              <input id="contact-email" type="email" placeholder="your@company.com">
             </div>
             <div class="field">
               <label for="contact-product">关注资料</label>
               <select id="contact-product">
                 <option>产品手册</option>
-                <option>产品规格书</option>
-                <option>运输测试报告</option>
-                <option>箱体图纸 / 选型计算书</option>
-                <option>认证与检测资料</option>
-                <option>操作视频</option>
+                <option>箱体图纸</option>
+                <option>测试报告</option>
+                <option>视频资料</option>
+                <option>3D / CAD 模型</option>
                 <option>全部资料</option>
               </select>
             </div>
@@ -164,30 +221,32 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <img class="brand-logo footer-logo" src="assets/images/logo-mofort.svg" alt="MoFort 摩垒 Logo">
-          <div class="footer-brand">MoFort 摩垒</div>
-          <p>重载连续缠绕纸包装解决方案，由青岛腾珹包装有限公司运营。</p>
+          <img class="brand-logo footer-logo" src="assets/images/logo-mofort.svg" alt="MoFort 摩垒注册商标">
+          <div class="footer-brand">Mofort 摩垒</div>
+          <p>重载连续缠绕纸包装解决方案。产品结构设计、测试方法与技术资料对标 SpaceKraft、ReadyFill 等国际一线 Paper IBC 品牌。</p>
         </div>
         <div>
           <h4>产品</h4>
           <a href="products.html#ibc">1000L Paper IBC</a>
-          <a href="products.html#box1410">1410×1060 重型纸箱</a>
-          <a href="products.html#accessories">内衬与配套系统</a>
+          <a href="products.html#box">1410×1060 重型纸箱</a>
+          <a href="products.html#accessories">内衬与加热系统</a>
         </div>
         <div>
           <h4>技术</h4>
           <a href="technology.html#process">连续缠绕成型</a>
           <a href="technology.html#materials">原纸体系</a>
+          
         </div>
         <div>
           <h4>资源</h4>
-          <a href="#library">产品资料索引</a>
+          <a href="#library">项目资料索引</a>
           <a href="#videos">重点视频</a>
+          <a href="#references">参考网站</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year>2026</span> MoFort 摩垒重型包装. All rights reserved.</span>
-        <span class="source-note">运输测试对标 ISTA 3E，报告编号 2026-Y009-211</span>
+        <span>© <span data-year>2026</span> Mofort 摩垒重型包装. All rights reserved.</span>
+        <span class="source-note">资料整理来源：gospacekraft.com · internationalpaper.com · readyfill.com · 项目竞品资料库</span>
       </div>
     </div>
   </footer>
